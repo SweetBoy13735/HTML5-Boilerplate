@@ -43,6 +43,7 @@
 			<menu>
 				<li>Menu item 1</li>
 				<li>Menu item 2</li>
+				<li>Menu item 3</li>
 			</menu>
 		</header>
 		<main>
@@ -58,15 +59,39 @@
 				<blockquote>
 					<p>Block-quote</p>
 				</blockquote>
-				<figcaption>Figure caption</figcaption>
+				<figcaption>Figure caption, <cite>Citation</cite>.</figcaption>
 			</figure>
 			<ul>
 				<li>UL item 1</li>
-				<li>UL item 2</li>
+				<li>
+					UL item 2:
+					<ul>
+						<li>UL item 1</li>
+						<li>
+							UL item 2:
+							<ul>
+								<li>UL item 1</li>
+								<li>UL item 2</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
 			</ul>
 			<ol>
 				<li>OL item 1</li>
-				<li>OL item 2</li>
+				<li>
+					OL item 2:
+					<ol>
+						<li>OL item 1</li>
+						<li>
+							OL item 2:
+							<ol>
+								<li>OL item 1</li>
+								<li>OL item 2</li>
+							</ol>
+						</li>
+					</ol>
+				</li>
 			</ol>
 			<table>
 				<caption>Table caption</caption>
@@ -92,8 +117,8 @@
 			<form action="">
 				<fieldset>
 					<legend>Checkboxes</legend>
-					<label>Checkbox 1 <input type="checkbox" name="checkbox-1" /></label>
-					<label>Checkbox 2 <input type="checkbox" name="checkbox-2" /></label>
+					<label>Checkbox 1 <input type="checkbox" name="checkbox" value="1" /></label>
+					<label>Checkbox 2 <input type="checkbox" name="checkbox" value="2" /></label>
 				</fieldset>
 				<label>Colour <input type="color" name="colour" /></label>
 				<label>Date <input type="date" name="date" /></label>
@@ -105,15 +130,19 @@
 				<label>Password <input type="password" name="password" /></label>
 				<fieldset>
 					<legend>Radio buttons</legend>
-					<label>Radio 1 <input type="radio" name="radio-1" /></label>
-					<label>Radio 2 <input type="radio" name="radio-2" /></label>
+					<label>Radio 1 <input type="radio" name="radio" value="1" /></label>
+					<label>Radio 2 <input type="radio" name="radio" value="2" /></label>
 				</fieldset>
-				<label>Range <input type="range" name="range" list="range" min="0" max="100" step="1" /></label>
-				<datalist id="range">
-					<option value="0">Mute</option>
-					<option value="25">25%</option>
-					<option value="50">50%</option>
-					<option value="75">75%</option>
+				<label>
+					Range: <output id="range-output" for="range">½</output>
+					<br />
+					<input id="range" type="range" name="range" min="0" max="100" step="1" list="range-options" />
+				</label>
+				<datalist id="range-options">
+					<option value="0">Empty</option>
+					<option value="25">¼</option>
+					<option value="50">½</option>
+					<option value="75">¾</option>
 					<option value="100">Full</option>
 				</datalist>
 				<label>Search <input type="search" name="search" list="search" /></label>
@@ -132,7 +161,8 @@
 						<option value="opt-2">Option 2</option>
 					</select>
 				</label>
-				<label>Text area<textarea name="textarea"></textarea></label>
+				<label>Text area <textarea name="textarea"></textarea></label>
+				<hr />
 				<menu>
 					<li>
 						<button type="reset">Reset</button>

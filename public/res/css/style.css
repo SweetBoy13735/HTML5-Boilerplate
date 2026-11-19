@@ -69,8 +69,12 @@ h1 {
 	font-size: 2.5em;
 }
 
+h2, h3, h4, h5, h6, p {
+	margin: .5em 0;
+}
+
 h2, h3, h4, h5, h6 {
-	margin-bottom: .5em;
+	margin-top: 0;
 }
 
 h2 {
@@ -91,10 +95,6 @@ h5 {
 
 h6 {
 	font-size: 1.25em;
-}
-
-p {
-	margin: .5em 0;
 }
 
 a, button {
